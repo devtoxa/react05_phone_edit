@@ -17,7 +17,7 @@ function Insert({ onInsert, contacts }) {
         setForm({ name: '', phone: '' })
     }
     return (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '15px' }}>
+        <form className="Insert" onSubmit={handleSubmit} style={{ marginBottom: '15px' }}>
             <input type="text" name="name" placeholder="이름" onChange={handleInputChange} value={form.name}></input>
             <input type="text" name="phone" placeholder="전화번호" onChange={handleInputChange} value={form.phone}></input>
             <button type="submit" style={{ padding: "5px 10px" }}>추가</button>

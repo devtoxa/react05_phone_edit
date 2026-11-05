@@ -1,5 +1,4 @@
 import { useState } from "react"
-
 function Item({ contact, onDelete, onEdit }) {
     const [form, setForm] = useState({ name: contact.name, phone: contact.phone, id: contact.id })
     const handleChange = (e) => {
@@ -22,9 +21,9 @@ function Item({ contact, onDelete, onEdit }) {
     }
     if (edit) {
         return (
-            <li>
+            <li className="Item">
                 <form>
-                    <span>{form.id} </span>
+                    <span>{form.id}</span>
                     <input value={form.name} name="name" onChange={handleChange}></input>
                     <input value={form.phone} name="phone" onChange={handleChange}></input>
                     <button onClick={handleCancel}>취소</button>
@@ -34,12 +33,14 @@ function Item({ contact, onDelete, onEdit }) {
         )
     } else {
         return (
-            <li>
+            <li className="Item">
+                <span>{form.id}</span>
                 <div>{contact.name}</div>
                 <div>{contact.phone}</div>
-                <button onClick={() => { onDelete(contact.id) }}>삭제</button>
-                <button onClick={() => { setEdit(!edit) }}>수정</button>
-
+                <div className="ButtonContainer">
+                    <button onClick={() => { onDelete(contact.id) }}>삭제</button>
+                    <button onClick={() => { setEdit(!edit) }}>수정</button>
+                </div>
             </li>
         )
     }

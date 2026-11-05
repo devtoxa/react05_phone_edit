@@ -23,7 +23,7 @@ function App() {
     setContacts(updatedContacts);
   };
   return (
-    <div>
+    <div className="App">
       <Insert contacts={contacts} onInsert={handleInsert} />
       <h2>contact list</h2>
       <List contacts={contacts} onDelete={handleDelete} onEdit={handleEdit} />
